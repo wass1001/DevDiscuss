@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevDiscuss — Sequence Diagram</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f8f8f6;
+      margin: 0;
+      padding: 24px;
+      color: #2c2c2a;
+    }
+    h1 { font-size: 20px; font-weight: 500; margin: 0 0 4px; }
+    p { font-size: 13px; color: #5f5e5a; margin: 0 0 20px; }
+    svg { width: 100%; height: auto; display: block; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1e1e1c; color: #c2c0b6; }
+      p { color: #888780; }
+      .t, .th { fill: #c2c0b6; }
+      .ts { fill: #888780; }
+      .lifeline { stroke: #5f5e5a; }
+      .activation { fill: #5f5e5a; }
+      .msg { stroke: #888780; }
+      .alt-box { stroke: #5f5e5a; }
+      .step-num { fill: #5f5e5a; }
+      .render-box { fill: #444441; stroke: #888780; }
+      .c-gray-rect { fill: #444441; stroke: #D3D1C7; }
+      .c-blue-rect  { fill: #0C447C; stroke: #B5D4F4; }
+      .c-purple-rect{ fill: #3C3489; stroke: #CECBF6; }
+      .c-teal-rect  { fill: #085041; stroke: #9FE1CB; }
+      .c-amber-rect { fill: #633806; stroke: #FAC775; }
+      .c-gray-text  { fill: #D3D1C7; }
+      .c-blue-text  { fill: #B5D4F4; }
+      .c-purple-text{ fill: #CECBF6; }
+      .c-teal-text  { fill: #9FE1CB; }
+      .c-amber-text { fill: #FAC775; }
+    }
+    @media (prefers-color-scheme: light) {
+      .t, .th { fill: #3d3d3a; }
+      .ts { fill: #5f5e5a; }
+      .lifeline { stroke: #b4b2a9; }
+      .activation { fill: #d3d1c7; }
+      .msg { stroke: #5f5e5a; }
+      .alt-box { stroke: #b4b2a9; }
+      .step-num { fill: #b4b2a9; }
+      .render-box { fill: #f1efe8; stroke: #b4b2a9; }
+      .c-gray-rect  { fill: #F1EFE8; stroke: #5F5E5A; }
+      .c-blue-rect  { fill: #E6F1FB; stroke: #185FA5; }
+      .c-purple-rect{ fill: #EEEDFE; stroke: #534AB7; }
+      .c-teal-rect  { fill: #E1F5EE; stroke: #0F6E56; }
+      .c-amber-rect { fill: #FAEEDA; stroke: #854F0B; }
+      .c-gray-text  { fill: #444441; }
+      .c-blue-text  { fill: #0C447C; }
+      .c-purple-text{ fill: #3C3489; }
+      .c-teal-text  { fill: #085041; }
+      .c-amber-text { fill: #633806; }
+    }
+  </style>
+</head>
+<body>
+  <h1>DevDiscuss — Sequence Diagram</h1>
+  <p>Flow: Post a Q&amp;A question — covering JWT auth, post creation, tag indexing, reputation update, badge check, and notification fanout.</p>
+
+<svg viewBox="0 0 680 610" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <marker id="open" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- ── Lifeline headers ── -->
+<rect x="20"  y="30" width="80" height="36" rx="8" stroke-width="0.5" class="c-gray-rect"/>
+<text class="ts c-gray-text" x="60"  y="52" text-anchor="middle">Browser</text>
+
+<rect x="155" y="30" width="80" height="36" rx="8" stroke-width="0.5" class="c-blue-rect"/>
+<text class="ts c-blue-text" x="195" y="52" text-anchor="middle">Auth API</text>
+
+<rect x="285" y="30" width="80" height="36" rx="8" stroke-width="0.5" class="c-purple-rect"/>
+<text class="ts c-purple-text" x="325" y="52" text-anchor="middle">Post API</text>
+
+<rect x="415" y="30" width="80" height="36" rx="8" stroke-width="0.5" class="c-teal-rect"/>
+<text class="ts c-teal-text" x="455" y="52" text-anchor="middle">MongoDB</text>
+
+<rect x="545" y="30" width="100" height="36" rx="8" stroke-width="0.5" class="c-amber-rect"/>
+<text class="ts c-amber-text" x="595" y="52" text-anchor="middle">Notify Service</text>
+
+<!-- ── Lifelines ── -->
+<line x1="60"  y1="66" x2="60"  y2="590" class="lifeline" stroke-dasharray="4 3" stroke-width="0.8"/>
+<line x1="195" y1="66" x2="195" y2="590" class="lifeline" stroke-dasharray="4 3" stroke-width="0.8"/>
+<line x1="325" y1="66" x2="325" y2="590" class="lifeline" stroke-dasharray="4 3" stroke-width="0.8"/>
+<line x1="455" y1="66" x2="455" y2="590" class="lifeline" stroke-dasharray="4 3" stroke-width="0.8"/>
+<line x1="595" y1="66" x2="595" y2="590" class="lifeline" stroke-dasharray="4 3" stroke-width="0.8"/>
+
+<!-- ── Activation boxes ── -->
+<rect x="56"  y="100" width="8" height="460" rx="2" class="activation"/>
+<rect x="191" y="110" width="8" height="80"  rx="2" class="activation"/>
+<rect x="321" y="210" width="8" height="210" rx="2" class="activation"/>
+<rect x="451" y="240" width="8" height="80"  rx="2" class="activation"/>
+<rect x="591" y="350" width="8" height="100" rx="2" class="activation"/>
+
+<!-- ── Step numbers ── -->
+<text class="ts step-num" x="14" y="106"  text-anchor="middle">1</text>
+<text class="ts step-num" x="14" y="131"  text-anchor="middle">2</text>
+<text class="ts step-num" x="14" y="161"  text-anchor="middle">3</text>
+<text class="ts step-num" x="14" y="196"  text-anchor="middle">4</text>
+<text class="ts step-num" x="14" y="226"  text-anchor="middle">5</text>
+<text class="ts step-num" x="14" y="266"  text-anchor="middle">6</text>
+<text class="ts step-num" x="14" y="306"  text-anchor="middle">7</text>
+<text class="ts step-num" x="14" y="346"  text-anchor="middle">8</text>
+<text class="ts step-num" x="14" y="386"  text-anchor="middle">9</text>
+<text class="ts step-num" x="14" y="431"  text-anchor="middle">10</text>
+<text class="ts step-num" x="14" y="481"  text-anchor="middle">11</text>
+<text class="ts step-num" x="14" y="521"  text-anchor="middle">12</text>
+<text class="ts step-num" x="14" y="561"  text-anchor="middle">13</text>
+
+<!-- ── Messages ── -->
+<!-- 1: POST /auth/verify -->
+<line x1="64" y1="103" x2="187" y2="103" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="125" y="99" text-anchor="middle">POST /auth/verify (JWT)</text>
+
+<!-- 2: userId + valid: true (dashed return) -->
+<line x1="191" y1="128" x2="64" y2="128" class="msg" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text class="ts" x="125" y="124" text-anchor="middle">userId + valid: true</text>
+
+<!-- 3: alt invalid token -->
+<rect x="64" y="140" width="175" height="30" rx="4" fill="none" class="alt-box" stroke-dasharray="3 2" stroke-width="0.8"/>
+<text class="ts" x="75" y="152" font-style="italic">alt</text>
+<text class="ts" x="152" y="158" text-anchor="middle">401 Unauthorized → stop</text>
+
+<!-- 4: POST /posts -->
+<line x1="64" y1="193" x2="317" y2="193" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="190" y="189" text-anchor="middle">POST /posts {title, body, tags, type}</text>
+
+<!-- 5: validate payload (self note) -->
+<rect x="270" y="213" width="110" height="20" rx="4" fill="none" stroke="none"/>
+<text class="ts" x="325" y="226" text-anchor="middle" font-style="italic">validate payload</text>
+
+<!-- 6: insertOne(post) -->
+<line x1="329" y1="258" x2="447" y2="258" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="388" y="254" text-anchor="middle">insertOne(post)</text>
+
+<!-- 7: upsert tags -->
+<line x1="329" y1="298" x2="447" y2="298" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="388" y="294" text-anchor="middle">upsert tags, inc postCount</text>
+
+<!-- 8: emit newPost event -->
+<line x1="329" y1="338" x2="583" y2="338" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="456" y="354" text-anchor="middle">emit newPost event</text>
+
+<!-- 9: query subscribers -->
+<line x1="591" y1="378" x2="459" y2="378" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="524" y="374" text-anchor="middle">query subscribers</text>
+
+<!-- 10: user list (dashed return) -->
+<line x1="455" y1="423" x2="591" y2="423" class="msg" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text class="ts" x="524" y="419" text-anchor="middle">user list</text>
+
+<!-- 11: insertMany notifications -->
+<line x1="591" y1="473" x2="459" y2="473" class="msg" stroke-width="1" marker-end="url(#arrow)"/>
+<text class="ts" x="524" y="469" text-anchor="middle">insertMany notifications</text>
+
+<!-- 12: 201 Created (dashed return) -->
+<line x1="321" y1="513" x2="64" y2="513" class="msg" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text class="ts" x="192" y="509" text-anchor="middle">201 Created {postId, slug}</text>
+
+<!-- 13: render / redirect -->
+<rect x="42" y="524" width="36" height="24" rx="4" class="render-box" stroke-width="0.5"/>
+<text class="ts" x="60" y="540" text-anchor="middle">render</text>
+<text class="ts" x="125" y="558" text-anchor="middle">redirect → /post/:id</text>
+</svg>
+
+</body>
+</html>

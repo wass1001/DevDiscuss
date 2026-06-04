@@ -1,0 +1,85 @@
+
+<div style="padding: 1rem 0;">
+<div id="cls"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+  },
+});
+const { svg } = await mermaid.render('cls-svg', `classDiagram
+  class User {
+    +String username
+    +String email
+    +register()
+    +login()
+    +createPost()
+    +vote()
+  }
+  class Post {
+    +String type
+    +String title
+    +String body
+    +String[] tags
+    +int upvotes
+    +upvote()
+    +downvote()
+    +addComment()
+  }
+  class QAPost {
+    +String[] codeSnippets
+    +bool hasAcceptedAnswer
+    +acceptAnswer()
+  }
+  class DiscussionPost {
+    +String flair
+    +String mediaUrl
+  }
+  class Comment {
+    +String body
+    +int depth
+    +int upvotes
+    +reply()
+    +vote()
+  }
+  class Community {
+    +String name
+    +String slug
+    +String[] rules
+    +addMember()
+    +removePost()
+  }
+  class Vote {
+    +int value
+    +String targetType
+  }
+  class Notification {
+    +String type
+    +bool isRead
+    +markRead()
+  }
+  Post <|-- QAPost
+  Post <|-- DiscussionPost
+  User "1" --> "many" Post : creates
+  User "1" --> "many" Comment : writes
+  User "1" --> "many" Vote : casts
+  Post "1" --> "many" Comment : has
+  Community "1" --> "many" Post : contains
+  User "many" --> "many" Community : joins
+  Vote --> Post : targets
+  Vote --> Comment : targets
+  User "1" --> "many" Notification : receives
+`);
+document.getElementById('cls').innerHTML = svg;
+</script>
+</div>

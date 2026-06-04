@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevDiscuss — Project Structure</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f8f8f6;
+      color: #2c2c2a;
+      padding: 28px 32px;
+    }
+    h1 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+    p  { font-size: 13px; color: #5f5e5a; margin-bottom: 24px; }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 500;
+      color: #888780;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .tree {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+    .row {
+      display: flex;
+      align-items: baseline;
+      white-space: pre;
+      flex-wrap: nowrap;
+    }
+    .indent { color: #c4c2b8; }
+    .folder { color: #2c2c2a; font-weight: 600; }
+    .file   { color: #5f5e5a; font-weight: 400; }
+
+    .badge {
+      font-family: system-ui, sans-serif;
+      font-size: 10.5px;
+      font-weight: 400;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .b-purple { background: #EEEDFE; color: #3C3489; }
+    .b-teal   { background: #E1F5EE; color: #085041; }
+    .b-amber  { background: #FAEEDA; color: #633806; }
+    .b-coral  { background: #FAECE7; color: #712B13; }
+    .b-gray   { background: #F1EFE8; color: #444441; }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #1e1e1c; color: #c2c0b6; }
+      p { color: #888780; }
+      .section-title { color: #888780; border-bottom-color: rgba(255,255,255,0.08); }
+      .indent { color: #444441; }
+      .folder { color: #c2c0b6; }
+      .file   { color: #888780; }
+      .b-purple { background: #3C3489; color: #CECBF6; }
+      .b-teal   { background: #085041; color: #9FE1CB; }
+      .b-amber  { background: #633806; color: #FAC775; }
+      .b-coral  { background: #712B13; color: #F5C4B3; }
+      .b-gray   { background: #444441; color: #D3D1C7; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DevDiscuss — Project Structure</h1>
+  <p>Full-stack layout: Node.js / Express backend (MVC + Services) and React / Vite frontend.</p>
+
+  <div class="cols">
+
+    <!-- BACKEND -->
+    <div>
+      <div class="section-title">Backend — Node.js / Express</div>
+      <div class="tree">
+
+        <div class="row"><span class="folder">devdiscuss-api/</span></div>
+
+        <div class="row"><span class="indent">├── </span><span class="folder">src/</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">config/</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">db.js</span><span class="badge b-teal">MongoDB connect</span></div>
+        <div class="row"><span class="indent">│   │   └── </span>        <div class="row"><span class="indent">│   ├── </span><span class="folder">models/</span><span class="badge b-purple">Mongoose schemas</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">User.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Post.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Answer.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Comment.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Community.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Tag.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Vote.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">Notification.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">routes/</span><span class="badge b-coral">Express routers</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">auth.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">posts.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">answers.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">comments.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">communities.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">tags.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">votes.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">users.routes.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">notifications.routes.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">controllers/</span><span class="badge b-coral">Route handlers</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">auth.controller.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">posts.controller.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">answers.controller.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">comments.controller.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">communities.controller.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">votes.controller.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">users.controller.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">services/</span><span class="badge b-amber">Business logic</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">auth.service.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">notification.service.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">upload.service.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">middleware/</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">auth.middleware.js</span><span class="badge b-gray">JWT verify</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">role.middleware.js</span><span class="badge b-gray">Mod check</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">validate.middleware.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">error.middleware.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">sockets/</span><span class="badge b-teal">Socket.io</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">notification.socket.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">index.js</span></div>
+
+        <div class="row"><span class="indent">│   └── </span><span class="file">app.js</span></div>
+
+        <div class="row"><span class="indent">├── </span><span class="file">server.js</span><span class="badge b-gray">Entry point</span></div>
+        <div class="row"><span class="indent">├── </span><span class="file">.env</span></div>
+        <div class="row"><span class="indent">└── </span><span class="file">package.json</span></div>
+      </div>
+    </div>
+
+    <!-- FRONTEND -->
+    <div>
+      <div class="section-title">Frontend — React / Vite</div>
+      <div class="tree">
+
+        <div class="row"><span class="folder">devdiscuss-client/</span></div>
+
+        <div class="row"><span class="indent">├── </span><span class="folder">src/</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">pages/</span><span class="badge b-purple">Route-level views</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Home.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Login.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">Register.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">PostDetail.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">CreatePost.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">CommunityFeed.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">TagFeed.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">UserProfile.jsx</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">Search.jsx</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">components/</span><span class="badge b-coral">Reusable UI</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="folder">layout/</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">Navbar.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">Sidebar.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   └── </span><span class="file">Footer.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="folder">post/</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">PostCard.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">PostList.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">VoteButtons.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   └── </span><span class="file">RichEditor.jsx</span><span class="badge b-gray">markdown+code</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="folder">answer/</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">AnswerCard.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   └── </span><span class="file">AnswerForm.jsx</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="folder">comment/</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">CommentThread.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   └── </span><span class="file">CommentForm.jsx</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="folder">common/</span></div>
+        <div class="row"><span class="indent">│   │       ├── </span><span class="file">TagPill.jsx</span></div>
+        <div class="row"><span class="indent">│   │       └── </span><span class="file">Avatar.jsx</span>�   ├── </span><span class="folder">comment/</span></div>
+        <div class="row"><span class="indent">│   │   │   ├── </span><span class="file">CommentThread.jsx</span></div>
+        <div class="row"><span class="indent">│   │   │   └── </span><span class="file">CommentForm.jsx</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="folder">common/</span></div>
+        <div class="row"><span class="indent">│   │       ├── </span><span class="file">Badge.jsx</span></div>
+        <div class="row"><span class="indent">│   │       ├── </span><span class="file">TagPill.jsx</span></div>
+        <div class="row"><span class="indent">│   │       └── </span><span class="file">Avatar.jsx</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">store/</span><span class="badge b-amber">Redux Toolkit</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">authSlice.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">postsSlice.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">notifSlice.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">store.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">hooks/</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">useAuth.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">useSocket.js</span><span class="badge b-teal">real-time</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">useVote.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="folder">api/</span><span class="badge b-gray">Axios calls</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">axios.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">posts.api.js</span></div>
+        <div class="row"><span class="indent">│   │   ├── </span><span class="file">auth.api.js</span></div>
+        <div class="row"><span class="indent">│   │   └── </span><span class="file">communities.api.js</span></div>
+
+        <div class="row"><span class="indent">│   ├── </span><span class="file">App.jsx</span></div>
+        <div class="row"><span class="indent">│   └── </span><span class="file">main.jsx</span></div>
+
+        <div class="row"><span class="indent">├── </span><span class="file">index.html</span></div>
+        <div class="row"><span class="indent">├── </span><span class="file">tailwind.config.js</span></div>
+        <div class="row"><span class="indent">├── </span><span class="file">vite.config.js</span></div>
+        <div class="row"><span class="indent">└── </span><span class="file">package.json</span></div>
+
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

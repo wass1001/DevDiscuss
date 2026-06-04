@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDiscuss - Q&A & Discussion Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-500: #3B82F6;
+            --primary-600: #2563EB;
+            --primary-700: #1D4ED8;
+            --primary-100: #DBEAFE;
+            --primary-50: #EFF6FF;
+            --accent-500: #F97316;
+            --success-500: #10B981;
+            --success-600: #059669;
+            --success-100: #D1FAE5;
+            --error-500: #EF4444;
+            --neutral-50: #FAFAFA;
+            --neutral-100: #F5F5F5;
+            --neutral-200: #E5E5E5;
+            --neutral-300: #D4D4D4;
+            --neutral-400: #A3A3A3;
+            --neutral-500: #737373;
+            --neutral-600: #525252;
+            --neutral-700: #404040;
+            --neutral-900: #171717;
+            
+            /* Dark mode */
+            --bg-dark-primary: #0F172A;
+            --bg-dark-secondary: #1E293B;
+            --bg-dark-tertiary: #334155;
+            --text-dark-primary: #F1F5F9;
+            --text-dark-secondary: #CBD5E1;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--neutral-50);
+            color: var(--neutral-900);
+            line-height: 1.6;
+            transition: background 300ms, color 300ms;
+        }
+
+        body.dark-mode {
+            background: var(--bg-dark-primary);
+            color: var(--text-dark-primary);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            border-bottom: 1px solid var(--neutral-200);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background 300ms, border-color 300ms;
+        }
+
+        body.dark-mode .navbar {
+            background: var(--bg-dark-secondary);
+            border-bottom-color: var(--bg-dark-tertiary);
+        }
+
+        .navbar-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-500);
+            text-decoration: none;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 20px;
+            border: 1px solid var(--neutral-300);
+            border-radius: 20px;
+            background: var(--neutral-100);
+            font-size: 14px;
+            transition: all 200ms;
+        }
+
+        body.dark-mode .search-bar input {
+            background: var(--bg-dark-tertiary);
+            border-color: var(--bg-dark-tertiary);
+            color: var(--text-dark-primary);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            background: white;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        body.dark-mode .search-bar input:focus {
+            background: var(--bg-dark-secondary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 200ms;
+        }
+
+        .btn-primary {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-600);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            background: var(--neutral-100);
+        }
+
+        body.dark-mode .icon-btn:hover {
+            background: var(--bg-dark-tertiary);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: var(--error-500);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-500);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .dark-mode-toggle {
+            font-size: 20px;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: grid;
+            grid-template-columns: 240px 1fr 280px;
+            gap: 24px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            height: fit-content;
+            position: sticky;
+            top: 88px;
+            transition: background 300ms;
+        }
+
+        body.dark-mode .sidebar {
+            background: var(--bg-dark-secondary);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--neutral-700);
+            transition: all 200ms;
+        }
+
+        body.dark-mode .sidebar-nav a {
+            color: var(--text-dark-secondary);
+        }
+
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background: var(--primary-50);
+            color: var(--primary-600);
+        }
+
+        body.dark-mode .sidebar-nav a:hover,
+        body.dark-mode .sidebar-nav a.active {
+            background: var(--bg-dark-tertiary);
+            color: var(--primary-500);
+        }
+
+        /* Main Feed */
+        .main-feed {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            transition: background 300ms;
+        }
+
+        body.dark-mode .main-feed {
+            background: var(--bg-dark-secondary);
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .feed-tabs {
+            display: flex;
+            gap: 16px;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--neutral-600);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 200ms;
+        }
+
+        .tab.active {
+            color: var(--primary-600);
+            border-bottom-color: var(--primary-600);
+        }
+
+        body.dark-mode .tab {
+            color: var(--text-dark-secondary);
+        }
+
+        body.dark-mode .tab.active {
+            color: var(--primary-500);
+            border-bottom-color: var(--primary-500);
+        }
+
+        /* Post Card */
+        .post-card {
+            border: 1px solid var(--neutral-200);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: all 200ms;
+            cursor: pointer;
+        }
+
+        body.dark-mode .post-card {
+            border-color: var(--bg-dark-tertiary);
+        }
+
+        .post-card:hover {
+            border-color: var(--primary-200);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .post-meta {
+            flex: 1;
+        }
+
+        .post-author {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--neutral-900);
+        }
+
+        body.dark-mode .post-author {
+            color: var(--text-dark-primary);
+        }
+
+        .post-time {
+            font-size: 12px;
+            color: var(--neutral-500);
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--neutral-900);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        body.dark-mode .post-title {
+            color: var(--text-dark-primary);
+        }
+
+        .post-excerpt {
+            font-size: 14px;
+            color: var(--neutral-600);
+            margin-bottom: 12px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        body.dark-mode .post-excerpt {
+            color: var(--text-dark-secondary);
+        }
+
+        .post-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: var(--primary-100);
+            color: var(--primary-700);
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--neutral-100);
+        }
+
+        body.dark-mode .post-actions {
+            border-top-color: var(--bg-dark-tertiary);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--neutral-500);
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 200ms;
+        }
+
+        .action-btn:hover {
+            color: var(--primary-500);
+        }
+
+        .action-btn.voted {
+            color: var(--primary-500);
+        }
+
+        .badge-answered {
+            margin-left: auto;
+            padding: 4px 10px;
+            background: var(--success-100);
+            color: var(--success-600);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Question Detail Page */
+        .question-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: background 300ms;
+        }
+
+        body.dark-mode .question-detail {
+            background: var(--bg-dark-secondary);
+        }
+
+        .question-header {
+            margin-bottom: 24px;
+        }
+
+        .question-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .question-body {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--neutral-700);
+            margin-bottom: 24px;
+        }
+
+        body.dark-mode .question-body {
+            color: var(--text-dark-secondary);
+        }
+
+        .code-block {
+            background: #1E293B;
+            color: #E2E8F0;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .vote-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-right: 24px;
+        }
+
+        .vote-btn {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--neutral-300);
+            background: transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 200ms;
+        }
+
+        .vote-btn:hover {
+            border-color: var(--primary-500);
+            color: var(--primary-500);
+            transform: scale(1.1);
+        }
+
+        .vote-btn.active {
+            border-color: var(--primary-500);
+            background: var(--primary-50);
+            color: var(--primary-500);
+        }
+
+        .vote-count {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--neutral-900);
+        }
+
+        body.dark-mode .vote-count {
+            color: var(--text-dark-primary);
+        }
+
+        .content-wrapper {
+            display: flex;
+            gap: 24px;
+        }
+
+        .content-main {
+            flex: 1;
+        }
+
+        /* Answer Section */
+        .answers-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: background 300ms;
+        }
+
+        body.dark-mode .answers-section {
+            background: var(--bg-dark-secondary);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .answer-card {
+            border: 1px solid var(--neutral-200);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        body.dark-mode .answer-card {
+            border-color: var(--bg-dark-tertiary);
+        }
+
+        .answer-card.accepted {
+            border-color: var(--success-500);
+            background: var(--success-100);
+        }
+
+        body.dark-mode .answer-card.accepted {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .accepted-badge {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--success-500);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .answer-content {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--neutral-700);
+        }
+
+        body.dark-mode .answer-content {
+            color: var(--text-dark-secondary);
+        }
+
+        /* Comments */
+        .comments {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--neutral-200);
+        }
+
+        body.dark-mode .comments {
+            border-top-color: var(--bg-dark-tertiary);
+        }
+
+        .comment {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-left: 2px solid var(--neutral-200);
+            padding-left: 16px;
+        }
+
+        body.dark-mode .comment {
+            border-left-color: var(--bg-dark-tertiary);
+        }
+
+        .comment.nested {
+            margin-left: 32px;
+            border-left-color: var(--primary-300);
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            color: var(--neutral-600);
+            margin-bottom: 6px;
+        }
+
+        body.dark-mode .comment-text {
+            color: var(--text-dark-secondary);
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--neutral-500);
+        }
+
+        .comment-btn {
+            background: none;
+            border: none;
+            color: var(--neutral-500);
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .comment-btn:hover {
+            color: var(--primary-500);
+        }
+
+        /* Profile Page */
+        .profile-header {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 24px;
+            transition: background 300ms;
+        }
+
+        body.dark-mode .profile-header {
+            background: var(--bg-dark-secondary);
+        }
+
+        .profile-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-500), var(--accent-500));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-500);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--neutral-500);
+            text-transform: uppercase;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .widget {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            transition: background 300ms;
+        }
+
+        body.dark-mode .widget {
+            background: var(--bg-dark-secondary);
+        }
+
+        .widget-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--neutral-900);
+        }
+
+        body.dark-mode .widget-title {
+            color: var(--text-dark-primary);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tag-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 200ms;
+        }
+
+        .tag-item:hover {
+            background: var(--neutral-50);
+        }
+
+        body.dark-mode .tag-item:hover {
+            background: var(--bg-dark-tertiary);
+        }
+
+        .tag-name {
+            font-size: 14px;
+            color: var(--neutral-700);
+        }
+
+        body.dark-mode .tag-name {
+            color: var(--text-dark-secondary);
+        }
+
+        .tag-count {
+            font-size: 12px;
+            color: var(--neutral-500);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: modalSlideIn 300ms ease-out;
+        }
+
+        body.dark-mode .modal-content {
+            background: var(--bg-dark-secondary);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 24px 24px 16px;
+            border-bottom: 1px solid var(--neutral-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-mode .modal-header {
+            border-bottom-color: var(--bg-dark-tertiary);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--neutral-100);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark-mode .close-btn {
+            background: var(--bg-dark-tertiary);
+            color: var(--text-dark-primary);
+        }
+
+        .close-btn:hover {
+            background: var(--neutral-200);
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--neutral-900);
+        }
+
+        body.dark-mode .form-label {
+            color: var(--text-dark-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--neutral-300);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 200ms;
+            background: white;
+            color: var(--neutral-900);
+        }
+
+        body.dark-mode .form-input {
+            background: var(--bg-dark-tertiary);
+            border-color: var(--bg-dark-tertiary);
+            color: var(--text-dark-primary);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea.form-input {
+            min-height: 120px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .modal-footer {
+            padding: 16px 24px 24px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--neutral-700);
+            border: 1px solid var(--neutral-300);
+        }
+
+        body.dark-mode .btn-secondary {
+            color: var(--text-dark-primary);
+            border-color: var(--bg-dark-tertiary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neutral-100);
+        }
+
+        body.dark-mode .btn-secondary:hover {
+            background: var(--bg-dark-tertiary);
+        }
+
+        /* Bottom Navigation (Mobile) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--neutral-200);
+            padding: 8px 0;
+            z-index: 100;
+        }
+
+        body.dark-mode .bottom-nav {
+            background: var(--bg-dark-secondary);
+            border-top-color: var(--bg-dark-tertiary);
+        }
+
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            color: var(--neutral-500);
+            font-size: 12px;
+            text-decoration: none;
+            transition: color 200ms;
+        }
+
+        .bottom-nav-item.active {
+            color: var(--primary-500);
+        }
+
+        .bottom-nav-icon {
+            font-size: 20px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--neutral-900);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1001;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 300ms ease-out;
+        }
+
+        body.dark-mode .toast {
+            background: var(--bg-dark-tertiary);
+        }
+
+        .toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+
+            .right-sidebar {
+                display: none;
+            }
+
+            .bottom-nav {
+                display: block;
+            }
+
+            .main-feed, .question-detail, .answers-section {
+                padding-bottom: 80px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                padding: 0 16px;
+            }
+
+            .search-bar {
+                max-width: none;
+            }
+
+            .container {
+                padding: 16px;
+            }
+
+            .question-title {
+                font-size: 24px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+        }
+
+        /* Page visibility */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toast-message">Success!</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo" onclick="showPage('home')">DevDiscuss</a>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search questions, discussions...">
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary" onclick="openModal()">Ask Question</button>
+                <button class="icon-btn dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+                <button class="icon-btn" onclick="showPage('notifications')">
+                    🔔
+                    <span class="notification-badge"></span>
+                </button>
+                <div class="avatar" onclick="showPage('profile')">JD</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div class="page active" id="home-page">
+        <div class="container">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <ul class="sidebar-nav">
+                    <li><a href="#" class="active" onclick="showPage('home')">🏠 Home</a></li>
+                    <li><a href="#" onclick="showPage('home')">❓ Questions</a></li>
+                    <li><a href="#" onclick="showPage('home')">💬 Discussions</a></li>
+                    <li><a href="#">👥 Communities</a></li>
+                    <li><a href="#">🏷️ Tags</a></li>
+                    <li><a href="#" onclick="showPage('profile')">👤 Profile</a></li>
+                    <li><a href="#">⚙️ Settings</a></li>
+                </ul>
+            </aside>
+
+            <!-- Main Feed -->
+            <main class="main-feed">
+                <div class="feed-header">
+                    <div class="feed-tabs">
+                        <button class="tab active">Hot</button>
+                        <button class="tab">New</button>
+                        <button class="tab">Top</button>
+                    </div>
+                </div>
+
+                <!-- Post Cards -->
+                <div class="post-card" onclick="showPage('question')">
+                    <div class="post-header">
+                        <div class="post-avatar">SA</div>
+                        <div class="post-meta">
+                            <div class="post-author">@sarah_dev</div>
+                            <div class="post-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="post-title">How to properly type React hooks with TypeScript?</h3>
+                    <p class="post-excerpt">I'm having trouble understanding how to properly type custom hooks in TypeScript. I've tried several approaches but keep getting type errors...</p>
+                    
+                    <div class="post-tags">
+                        <span class="tag">javascript</span>
+                        <span class="tag">react</span>
+                        <span class="tag">typescript</span>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn voted" onclick="event.stopPropagation(); toggleVote(this)">
+                            ▲ 24
+                        </button>
+                        <button class="action-btn">
+                            💬 12 answers
+                        </button>
+                        <button class="action-btn">
+                            👁️ 345 views
+                        </button>
+                        <span class="badge-answered">✓ Answered</span>
+                    </div>
+                </div>
+
+                <div class="post-card" onclick="showPage('discussion')">
+                    <div class="post-header">
+                        <div class="post-avatar">MK</div>
+                        <div class="post-meta">
+                            <div class="post-author">@mike_codes</div>
+                            <div class="post-time">5 hours ago</div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="post-title">[Discussion] What's your favorite VS Code theme in 2025?</h3>
+                    <p class="post-excerpt">I've been using One Dark Pro for years, but I'm looking to switch things up. What themes are you all using? Looking for something with good contrast...</p>
+                    
+                    <div class="post-tags">
+                        <span class="tag">discussion</span>
+                        <span class="tag">vscode</span>
+                        <span class="tag">tools</span>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); toggleVote(this)">
+                            ▲ 156
+                        </button>
+                        <button class="action-btn">
+                            💬 45 comments
+                        </button>
+                        <button class="action-btn">
+                            👁️ 892 views
+                        </button>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">AL</div>
+                        <div class="post-meta">
+                            <div class="post-author">@alex_junior</div>
+                            <div class="post-time">1 day ago</div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="post-title">Best practices for error handling in async/await?</h3>
+                    <p class="post-excerpt">I'm working on a Node.js backend and trying to figure out the best way to handle errors in async functions. Should I use try-catch everywhere or...</p>
+                    
+                    <div class="post-tags">
+                        <span class="tag">javascript</span>
+                        <span class="tag">nodejs</span>
+                        <span class="tag">async</span>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); toggleVote(this)">
+                            ▲ 8
+                        </button>
+                        <button class="action-btn">
+                            💬 3 answers
+                        </button>
+                        <button class="action-btn">
+                            👁️ 127 views
+                        </button>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">JL</div>
+                        <div class="post-meta">
+                            <div class="post-author">@julia_ux</div>
+                            <div class="post-time">2 days ago</div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="post-title">[Showcase] Built my first full-stack app - Portfolio feedback?</h3>
+                    <p class="post-excerpt">Just finished my personal portfolio using Next.js and Tailwind. Would love to get some feedback from the community on design and performance...</p>
+                    
+                    <div class="post-tags">
+                        <span class="tag">showcase</span>
+                        <span class="tag">nextjs</span>
+                        <span class="tag">portfolio</span>
+                    </div>
+                    
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); toggleVote(this)">
+                            ▲ 67
+                        </button>
+                        <button class="action-btn">
+                            💬 23 comments
+                        </button>
+                        <button class="action-btn">
+                            👁️ 456 views
+                        </button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <div class="widget">
+                    <h3 class="widget-title">Popular Tags</h3>
+                    <div class="tag-list">
+                        <div class="tag-item">
+                            <span class="tag-name">javascript</span>
+                            <span class="tag-count">2.3k</span>
+                        </div>
+                        <div class="tag-item">
+                            <span class="tag-name">react</span>
+                            <span class="tag-count">1.8k</span>
+                        </div>
+                        <div class="tag-item">
+                            <span class="tag-name">python</span>
+                            <span class="tag-count">1.5k</span>
+                        </div>
+                        <div class="tag-item">
+                            <span class="tag-name">typescript</span>
+                            <span class="tag-count">1.2k</span>
+                        </div>
+                        <div class="tag-item">
+                            <span class="tag-name">nodejs</span>
+                            <span class="tag-count">980</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h3 class="widget-title">Community Stats</h3>
+                    <div style="font-size: 14px; color: var(--neutral-600); line-height: 2;">
+                        <div>📊 12.5k Members</div>
+                        <div>✍️ 234 Questions today</div>
+                        <div>💬 567 Discussions</div>
+                        <div>🎯 89% Answer rate</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- QUESTION DETAIL PAGE -->
+    <div class="page" id="question-page">
+        <div class="container">
+            <aside class="sidebar">
+                <ul class="sidebar-nav">
+                    <li><a href="#" onclick="showPage('home')">← Back to Home</a></li>
+                </ul>
+            </aside>
+
+            <main style="grid-column: 2 / 4;">
+                <div class="question-detail">
+                    <div class="question-header">
+                        <h1 class="question-title">How to properly type React hooks with TypeScript?</h1>
+                        <div class="post-header" style="margin-bottom: 0;">
+                            <div class="post-avatar">SA</div>
+                            <div class="post-meta">
+                                <div class="post-author">@sarah_dev</div>
+                                <div class="post-time">2 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-tags">
+                        <span class="tag">javascript</span>
+                        <span class="tag">react</span>
+                        <span class="tag">typescript</span>
+                    </div>
+
+                    <div class="content-wrapper">
+                        <div class="vote-section">
+                            <button class="vote-btn" onclick="voteQuestion('up')">▲</button>
+                            <div class="vote-count" id="question-vote">24</div>
+                            <button class="vote-btn" onclick="voteQuestion('down')">▼</button>
+                        </div>
+
+                        <div class="content-main">
+                            <div class="question-body">
+                                <p>I'm having trouble understanding how to properly type custom hooks in TypeScript. I've tried several approaches but keep getting type errors when trying to use the hook in my components.</p>
+                                
+                                <p>Here's what I have so far:</p>
+
+                                <div class="code-block">const useCounter = (initialValue: number) => {
+  const [count, setCount] = useState(initialValue);
+  
+  const increment = () => setCount(count + 1);
+  const decrement = () => setCount(count - 1);
+  
+  return { count, increment, decrement };
+};</div>
+
+                                <p>But when I try to use this in a component, TypeScript complains about the return type. What's the best way to type this?</p>
+                            </div>
+
+                            <div class="post-actions">
+                                <button class="action-btn">🔗 Share</button>
+                                <button class="action-btn">⭐ Save</button>
+                                <button class="action-btn">🚩 Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answers Section -->
+                <div class="answers-section">
+                    <h2 class="section-title">3 Answers</h2>
+
+                    <!-- Accepted Answer -->
+                    <div class="answer-card accepted">
+                        <div class="accepted-badge">✓ Accepted Answer</div>
+                        <div class="post-header">
+                            <div class="post-avatar">JD</div>
+                            <div class="post-meta">
+                                <div class="post-author">@john_senior</div>
+                                <div class="post-time">1 hour ago</div>
+                            </div>
+                        </div>
+
+                        <div class="content-wrapper">
+                            <div class="vote-section">
+                                <button class="vote-btn active" onclick="voteAnswer(this, 'up')">▲</button>
+                                <div class="vote-count">15</div>
+                                <button class="vote-btn" onclick="voteAnswer(this, 'down')">▼</button>
+                            </div>
+
+                            <div class="content-main">
+                                <div class="answer-content">
+                                    <p>The best approach is to explicitly define the return type of your custom hook. Here's how:</p>
+
+                                    <div class="code-block">interface UseCounterReturn {
+  count: number;
+  increment: () => void;
+  decrement: () => void;
+}
+
+const useCounter = (initialValue: number): UseCounterReturn => {
+  const [count, setCount] = useState<number>(initialValue);
+  
+  const increment = (): void => setCount(count + 1);
+  const decrement = (): void => setCount(count - 1);
+  
+  return { count, increment, decrement };
+};</div>
+
+                                    <p>This approach gives you:</p>
+                                    <ul>
+                                        <li>Clear type inference in components</li>
+                                        <li>Better IDE autocomplete</li>
+                                        <li>Compile-time error checking</li>
+                                    </ul>
+
+                                    <p>You can also use type inference with <code>as const</code> for simpler cases, but explicit typing is generally better for complex hooks.</p>
+                                </div>
+
+                                <div class="post-actions">
+                                    <button class="action-btn">💬 Add comment</button>
+                                    <button class="action-btn">🔗 Share</button>
+                                </div>
+
+                                <!-- Comments -->
+                                <div class="comments">
+                                    <div class="comment">
+                                        <div class="comment-author">@sarah_dev · 30 min ago</div>
+                                        <div class="comment-text">This worked perfectly! Thank you so much 🙏</div>
+                                        <div class="comment-actions">
+                                            <button class="comment-btn">▲ 3</button>
+                                            <button class="comment-btn">Reply</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other Answer -->
+                    <div class="answer-card">
+                        <div class="post-header">
+                            <div class="post-avatar">MR</div>
+                            <div class="post-meta">
+                                <div class="post-author">@maria_react</div>
+                                <div class="post-time">45 minutes ago</div>
+                            </div>
+                        </div>
+
+                        <div class="content-wrapper">
+                            <div class="vote-section">
+                                <button class="vote-btn" onclick="voteAnswer(this, 'up')">▲</button>
+                                <div class="vote-count">8</div>
+                                <button class="vote-btn" onclick="voteAnswer(this, 'down')">▼</button>
+                            </div>
+
+                            <div class="content-main">
+                                <div class="answer-content">
+                                    <p>Another approach is to use TypeScript's built-in utility types. You could also consider using <code>ReturnType</code> for more flexibility:</p>
+
+                                    <div class="code-block">const useCounter = (initialValue: number) => {
+  // ... hook implementation
+  return { count, increment, decrement } as const;
+};
+
+type UseCounterReturn = ReturnType<typeof useCounter>;</div>
+
+                                    <p>This is useful when you want the types to be automatically inferred from your implementation.</p>
+                                </div>
+
+                                <div class="post-actions">
+                                    <button class="action-btn">💬 Add comment</button>
+                                    <button class="action-btn">🔗 Share</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Your Answer -->
+                    <div class="answer-card" style="background: var(--primary-50);">
+                        <h3 style="margin-bottom: 16px;">Your Answer</h3>
+                        <div class="form-group">
+                            <textarea class="form-input" placeholder="Write your answer here..." style="min-height: 150px;"></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="showToast('Answer posted successfully! 🎉')">Post Answer</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- DISCUSSION PAGE -->
+    <div class="page" id="discussion-page">
+        <div class="container">
+            <aside class="sidebar">
+                <ul class="sidebar-nav">
+                    <li><a href="#" onclick="showPage('home')">← Back to Home</a></li>
+                </ul>
+            </aside>
+
+            <main style="grid-column: 2 / 3;">
+                <div class="question-detail">
+                    <div class="question-header">
+                        <h1 class="question-title">[Discussion] What's your favorite VS Code theme in 2025?</h1>
+                        <div class="post-header" style="margin-bottom: 0;">
+                            <div class="post-avatar">MK</div>
+                            <div class="post-meta">
+                                <div class="post-author">@mike_codes</div>
+                                <div class="post-time">5 hours ago</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-tags">
+                        <span class="tag">discussion</span>
+                        <span class="tag">vscode</span>
+                        <span class="tag">tools</span>
+                    </div>
+
+                    <div class="content-wrapper">
+                        <div class="vote-section">
+                            <button class="vote-btn" onclick="voteQuestion('up')">▲</button>
+                            <div class="vote-count">156</div>
+                            <button class="vote-btn" onclick="voteQuestion('down')">▼</button>
+                        </div>
+
+                        <div class="content-main">
+                            <div class="question-body">
+                                <p>I've been using One Dark Pro for years, but I'm looking to switch things up. What themes are you all using in 2025? Looking for something with:</p>
+                                <ul>
+                                    <li>Good contrast for long coding sessions</li>
+                                    <li>Nice syntax highlighting for JavaScript/TypeScript</li>
+                                    <li>Not too bright, not too dark</li>
+                                </ul>
+                                <p>Drop your favorites below! 👇</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comments Section -->
+                <div class="answers-section">
+                    <h2 class="section-title">45 Comments</h2>
+
+                    <div class="comment">
+                        <div class="comment-author">@sarah_dev · 4 hours ago</div>
+                        <div class="comment-text">Tokyo Night is absolutely gorgeous! Been using it for 6 months and loving it. The contrast is perfect and it's easy on the eyes.</div>
+                        <div class="comment-actions">
+                            <button class="comment-btn">▲ 24</button>
+                            <button class="comment-btn">Reply</button>
+                        </div>
+
+                        <!-- Nested Reply -->
+                        <div class="comment nested">
+                            <div class="comment-author">@mike_codes · 3 hours ago</div>
+                            <div class="comment-text">Just tried it and wow, you're right! The purple accents are chef's kiss 👨‍🍳</div>
+                            <div class="comment-actions">
+                                <button class="comment-btn">▲ 8</button>
+                                <button class="comment-btn">Reply</button>
+                            </div>
+
+                            <!-- Deeper nested -->
+                            <div class="comment nested">
+                                <div class="comment-author">@alex_junior · 2 hours ago</div>
+                                <div class="comment-text">Tokyo Night gang! 🌃 I'm using the Storm variant.</div>
+                                <div class="comment-actions">
+                                    <button class="comment-btn">▲ 5</button>
+                                    <button class="comment-btn">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-author">@julia_ux · 3 hours ago</div>
+                        <div class="comment-text">Dracula Official is my go-to. The color palette is well thought out and works great for both light and dark environments.</div>
+                        <div class="comment-actions">
+                            <button class="comment-btn">▲ 15</button>
+                            <button class="comment-btn">Reply</button>
+                        </div>
+                    </div>
+
+                    <div class="comment">
+                        <div class="comment-author">@john_senior · 2 hours ago</div>
+                        <div class="comment-text">Been a Monokai Pro user for 3 years. Worth every penny of the license. The filters are amazing!</div>
+                        <div class="comment-actions">
+                            <button class="comment-btn">▲ 12</button>
+                            <button class="comment-btn">Reply</button>
+                        </div>
+                    </div>
+
+                    <!-- Add Comment -->
+                    <div class="answer-card" style="background: var(--primary-50); margin-top: 24px;">
+                        <h3 style="margin-bottom: 16px;">Add a Comment</h3>
+                        <div class="form-group">
+                            <textarea class="form-input" placeholder="Share your thoughts..." style="min-height: 100px;"></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="showToast('Comment posted! 💬')">Post Comment</button>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="right-sidebar">
+                <div class="widget">
+                    <h3 class="widget-title">About Community</h3>
+                    <div style="font-size: 14px; line-height: 1.8;">
+                        <p style="color: var(--neutral-600); margin-bottom: 12px;">A place to discuss development tools and workflows</p>
+                        <div style="display: flex; gap: 16px; margin-top: 12px;">
+                            <div>
+                                <div style="font-weight: 600;">2.3k</div>
+                                <div style="font-size: 12px; color: var(--neutral-500);">Members</div>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600;">145</div>
+                                <div style="font-size: 12px; color: var(--neutral-500);">Online</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h3 class="widget-title">Related Discussions</h3>
+                    <div style="font-size: 13px; line-height: 2; color: var(--neutral-700);">
+                        <div style="margin-bottom: 8px; cursor: pointer;">→ Best fonts for coding</div>
+                        <div style="margin-bottom: 8px; cursor: pointer;">→ Productivity extensions</div>
+                        <div style="margin-bottom: 8px; cursor: pointer;">→ Custom keybindings</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div class="page" id="profile-page">
+        <div class="container" style="grid-template-columns: 1fr;">
+            <div class="profile-header">
+                <div class="profile-avatar">JD</div>
+                <div class="profile-info">
+                    <h1 class="profile-name">John Developer</h1>
+                    <div style="color: var(--neutral-600); margin-bottom: 8px;">@john_dev · Member since January 2024</div>
+                    <div style="color: var(--neutral-700); line-height: 1.6; margin-bottom: 16px;">
+                        Full-stack developer passionate about React, TypeScript, and building great user experiences. Always learning, always coding! 💻
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">45</div>
+                            <div class="stat-label">Questions</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">123</div>
+                            <div class="stat-label">Answers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-feed">
+                <div class="feed-header">
+                    <div class="feed-tabs">
+                        <button class="tab active">Posts</button>
+                        <button class="tab">Answers</button>
+                        <button class="tab">Saved</button>
+                    </div>
+                </div>
+
+                <!-- User's Posts -->
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">JD</div>
+                        <div class="post-meta">
+                            <div class="post-author">@john_dev</div>
+                            <div class="post-time">1 week ago</div>
+                        </div>
+                    </div>
+                    <h3 class="post-title">Best practices for React performance optimization?</h3>
+                    <p class="post-excerpt">Looking for comprehensive guide on optimizing React apps. What are your go-to techniques?</p>
+                    <div class="post-tags">
+                        <span class="tag">react</span>
+                        <span class="tag">performance</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">▲ 34</button>
+                        <button class="action-btn">💬 18 answers</button>
+                        <button class="action-btn">👁️ 567 views</button>
+                        <span class="badge-answered">✓ Answered</span>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">JD</div>
+                        <div class="post-meta">
+                            <div class="post-author">@john_dev</div>
+                            <div class="post-time">2 weeks ago</div>
+                        </div>
+                    </div>
+                    <h3 class="post-title">[Discussion] Thoughts on the new React Server Components?</h3>
+                    <p class="post-excerpt">Just started playing with RSC and curious about everyone's experience so far...</p>
+                    <div class="post-tags">
+                        <span class="tag">discussion</span>
+                        <span class="tag">react</span>
+                        <span class="tag">nextjs</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn">▲ 89</button>
+                        <button class="action-btn">💬 34 comments</button>
+                        <button class="action-btn">👁️ 1.2k views</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS PAGE -->
+    <div class="page" id="notifications-page">
+        <div class="container" style="grid-template-columns: 1fr; max-width: 800px;">
+            <div class="main-feed">
+                <h1 style="margin-bottom: 24px;">Notifications</h1>
+
+                <div style="border: 1px solid var(--neutral-200); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: var(--primary-50); cursor: pointer;">
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">🔵</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">@john_senior answered your question</div>
+                            <div style="font-size: 14px; color: var(--neutral-600); margin-bottom: 4px;">"Understanding async/await patterns"</div>
+                            <div style="font-size: 12px; color: var(--neutral-500);">5 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="border: 1px solid var(--neutral-200); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: white; cursor: pointer;">
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">✓</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Your answer was accepted!</div>
+                            <div style="font-size: 14px; color: var(--neutral-600); margin-bottom: 4px;">For question "How to properly type React hooks with TypeScript?"</div>
+                            <div style="font-size: 12px; color: var(--neutral-500);">Yesterday at 3:45 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="border: 1px solid var(--neutral-200); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: white; cursor: pointer;">
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">💬</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">@sarah_dev replied to your comment</div>
+                            <div style="font-size: 14px; color: var(--neutral-600); margin-bottom: 4px;">"Thanks for the suggestion!"</div>
+                            <div style="font-size: 12px; color: var(--neutral-500);">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <div class="bottom-nav-items">
+            <a href="#" class="bottom-nav-item active" onclick="showPage('home')">
+                <div class="bottom-nav-icon">🏠</div>
+                <div>Home</div>
+            </a>
+            <a href="#" class="bottom-nav-item">
+                <div class="bottom-nav-icon">🔍</div>
+                <div>Search</div>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="openModal()">
+                <div class="bottom-nav-icon">➕</div>
+                <div>Create</div>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="showPage('notifications')">
+                <div class="bottom-nav-icon">🔔</div>
+                <div>Notifs</div>
+            </a>
+            <a href="#" class="bottom-nav-item" onclick="showPage('profile')">
+                <div class="bottom-nav-icon">👤</div>
+                <div>Profile</div>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create a Question</h2>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Post Type</label>
+                    <select class="form-input" id="postType" onchange="updateModalTitle()">
+                        <option value="question">Q&A Question</option>
+                        <option value="discussion">Discussion</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" id="postTitle" placeholder="What's your question?">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Community</label>
+                    <select class="form-input">
+                        <option>General Programming</option>
+                        <option>JavaScript</option>
+                        <option>Python</option>
+                        <option>Web Development</option>
+                        <option>DevOps</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" placeholder="Provide details about your problem..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tags</label>
+                    <input type="text" class="form-input" placeholder="Add tags (e.g., javascript, react, css)">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitPost()">Post Question</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const toggle = document.querySelector('.dark-mode-toggle');
+            if (document.body.classList.contains('dark-mode')) {
+                toggle.textContent = '☀️';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                toggle.textContent = '🌙';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.dark-mode-toggle').textContent = '☀️';
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageName + '-page').classList.add('active');
+            
+            // Update bottom nav active state
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Modal Functions
+        function openModal() {
+            document.getElementById('createPostModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('createPostModal').classList.remove('active');
+        }
+
+        function updateModalTitle() {
+            const type = document.getElementById('postType').value;
+            const title = document.querySelector('.modal-title');
+            title.textContent = type === 'question' ? 'Create a Question' : 'Create a Discussion';
+        }
+
+        function submitPost() {
+            const title = document.getElementById('postTitle').value;
+            if (title.trim() === '') {
+                showToast('Please enter a title', 'error');
+                return;
+            }
+            showToast('Post created successfully! 🎉');
+            closeModal();
+            // Reset form
+            document.getElementById('postTitle').value = '';
+        }
+
+        // Close modal on background click
+        document.getElementById('createPostModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const parent = this.closest('.feed-tabs');
+                parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Voting Functions
+        function toggleVote(btn) {
+            btn.classList.toggle('voted');
+            const currentVotes = parseInt(btn.textContent.match(/\d+/)[0]);
+            if (btn.classList.contains('voted')) {
+                btn.innerHTML = `▲ ${currentVotes + 1}`;
+                showToast('Upvoted! +1');
+            } else {
+                btn.innerHTML = `▲ ${currentVotes - 1}`;
+            }
+        }
+
+        function voteQuestion(direction) {
+            const voteCount = document.getElementById('question-vote');
+            let current = parseInt(voteCount.textContent);
+            
+            if (direction === 'up') {
+                voteCount.textContent = current + 1;
+                showToast('Upvoted! +1');
+            } else {
+                voteCount.textContent = current - 1;
+                showToast('Downvoted');
+            }
+        }
+
+        function voteAnswer(btn, direction) {
+            const voteSection = btn.closest('.vote-section');
+            const voteCount = voteSection.querySelector('.vote-count');
+            let current = parseInt(voteCount.textContent);
+            
+            // Remove active from both buttons
+            voteSection.querySelectorAll('.vote-btn').forEach(b => b.classList.remove('active'));
+            
+            if (direction === 'up') {
+                btn.classList.add('active');
+                voteCount.textContent = current + 1;
+                showToast('Upvoted! +1');
+            } else {
+                btn.classList.add('active');
+                voteCount.textContent = current - 1;
+                showToast('Downvoted');
+            }
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Sidebar nav active state
+        document.querySelectorAll('.sidebar-nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (!this.getAttribute('onclick')) {
+                    e.preventDefault();
+                }
+                const sidebar = this.closest('.sidebar-nav');
+                sidebar.querySelectorAll('a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-bar input');
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                showToast('Search feature coming soon! 🔍');
+            }
+        });
+
+        // Tag filtering
+        document.querySelectorAll('.tag-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const tagName = this.querySelector('.tag-name').textContent;
+                showToast(`Filtering by #${tagName}`);
+            });
+        });
+
+        // Post card tags
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', function(e) {
+                e.stopPropagation();
+                showToast(`Filtering by #${this.textContent}`);
+            });
+        });
+
+        // Add comment button
+        document.querySelectorAll('.comment-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (this.textContent.includes('Reply')) {
+                    showToast('Reply feature coming soon!');
+                } else if (this.textContent.includes('▲')) {
+                    const current = parseInt(this.textContent.match(/\d+/)[0]);
+                    this.textContent = `▲ ${current + 1}`;
+                }
+            });
+        });
+
+        // Profile edit (demo)
+        function editProfile() {
+            showToast('Edit profile feature coming soon!');
+        }
+
+        // Share functionality
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const text = this.textContent.toLowerCase();
+                if (text.includes('share')) {
+                    showToast('Link copied to clipboard! 🔗');
+                } else if (text.includes('save')) {
+                    showToast('Post saved! ⭐');
+                } else if (text.includes('report')) {
+                    showToast('Post reported to moderators');
+                }
+            });
+        });
+
+        // Simulate real-time notification
+        setTimeout(() => {
+            const badge = document.querySelector('.notification-badge');
+            if (badge) {
+                badge.style.display = 'block';
+            }
+        }, 5000);
+
+        // Welcome toast on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showToast('Welcome to DevDiscuss! 👋');
+            }, 1000);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ctrl/Cmd + K for search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('.search-bar input').focus();
+            }
+            
+            // Ctrl/Cmd + N for new post
+            if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+                e.preventDefault();
+                openModal();
+            }
+            
+            // Escape to close modal
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Smooth scroll for internal navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Image lazy loading simulation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                }
+            });
+        });
+
+        document.querySelectorAll('.post-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Auto-save draft (simulation)
+        let draftTimer;
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                clearTimeout(draftTimer);
+                draftTimer = setTimeout(() => {
+                    // Simulate auto-save
+                    console.log('Draft saved');
+                }, 2000);
+            });
+        });
+
+        // Character counter for textarea
+        const textareas = document.querySelectorAll('textarea.form-input');
+        textareas.forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                const maxLength = 5000;
+                const currentLength = this.value.length;
+                
+                if (currentLength > maxLength - 100) {
+                    console.log(`${maxLength - currentLength} characters remaining`);
+                }
+            });
+        });
+
+        // Detect if user is on mobile
+        function isMobile() {
+            return window.innerWidth <= 768;
+        }
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            if (isMobile()) {
+                console.log('Mobile view');
+            } else {
+                console.log('Desktop view');
+            }
+        });
+
+        // Service Worker for PWA (optional)
+        if ('serviceWorker' in navigator) {
+            // Uncomment to enable PWA functionality
+            // navigator.serviceWorker.register('/sw.js');
+        }
+
+        // Analytics simulation
+        function trackEvent(category, action, label) {
+            console.log('Event:', category, action, label);
+            // In production, send to analytics service
+        }
+
+        // Track page views
+        const originalShowPage = showPage;
+        showPage = function(pageName) {
+            originalShowPage(pageName);
+            trackEvent('Navigation', 'Page View', pageName);
+        };
+
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            const perfData = performance.timing;
+            const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+            console.log('Page load time:', pageLoadTime + 'ms');
+        });
+
+        // Error handling
+        window.addEventListener('error', (e) => {
+            console.error('Error caught:', e.message);
+            // In production, send to error tracking service
+        });
+
+        // Unhandled promise rejections
+        window.addEventListener('unhandledrejection', (e) => {
+            console.error('Unhandled promise rejection:', e.reason);
+        });
+
+        // Copy code to clipboard
+        document.querySelectorAll('.code-block').forEach(block => {
+            block.style.position = 'relative';
+            const copyBtn = document.createElement('button');
+            copyBtn.textContent = '📋 Copy';
+            copyBtn.style.position = 'absolute';
+            copyBtn.style.top = '8px';
+            copyBtn.style.right = '8px';
+            copyBtn.style.padding = '4px 12px';
+            copyBtn.style.background = 'rgba(255,255,255,0.1)';
+            copyBtn.style.border = '1px solid rgba(255,255,255,0.2)';
+            copyBtn.style.borderRadius = '6px';
+            copyBtn.style.color = 'white';
+            copyBtn.style.fontSize = '12px';
+            copyBtn.style.cursor = 'pointer';
+            
+            copyBtn.addEventListener('click', () => {
+                const code = block.textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    copyBtn.textContent = '✓ Copied!';
+                    setTimeout(() => {
+                        copyBtn.textContent = '📋 Copy';
+                    }, 2000);
+                });
+            });
+            
+            block.appendChild(copyBtn);
+        });
+
+        console.log('%c🚀 DevDiscuss Prototype Ready!', 'color: #3B82F6; font-size: 16px; font-weight: bold;');
+        console.log('%cFeatures:', 'color: #10B981; font-weight: bold;');
+        console.log('✓ Dark mode toggle (🌙/☀️)');
+        console.log('✓ Multiple pages (Home, Question, Discussion, Profile, Notifications)');
+        console.log('✓ Interactive voting system');
+        console.log('✓ Nested comments');
+        console.log('✓ Toast notifications');
+        console.log('✓ Responsive design with bottom nav');
+        console.log('✓ Modal for creating posts');
+        console.log('✓ Keyboard shortcuts (Ctrl+K, Ctrl+N, Esc)');
+        console.log('%cTry clicking around! 🎉', 'color: #F97316; font-weight: bold;');
+    </script>
+</body>
+</html>); margin-bottom: 4px;">"How to properly type React hooks with TypeScript?"</div>
+                            <div style="font-size: 12px; color: var(--neutral-500);">2 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="border: 1px solid var(--neutral-200); border-radius: 12px; padding: 16px; margin-bottom: 12px; background: white; cursor: pointer;">
+                    <div style="display: flex; gap: 12px;">
+                        <div style="font-size: 24px;">⬆️</div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 600; margin-bottom: 4px;">Your answer received 10 upvotes</div>
+                            <div style="font-size: 14px; color: var(--neutral-600
